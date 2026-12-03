@@ -15,19 +15,33 @@ public class skrzynia_biegow extends komponent{
     {
         return model;
     }
-    void zwieksz_bieg()
+    void zwieksz_bieg() throws Exception
     {
         if(aktualny_bieg < ilosc_biegow && sprzeglo.stanSprzegla)
         {
             aktualny_bieg++;
         }
+        else if(!sprzeglo.stanSprzegla)
+        {
+            throw new Exception("Sprzęgło nie naciśnięte");
+        }
+        else
+        {
+            throw new Exception("Nie ma wyższego biegu");
+        }
 
     }
-    void zmniejsz_bieg()
+    void zmniejsz_bieg() throws Exception
     {
-        if(aktualny_bieg>0 && sprzeglo.stanSprzegla)
-        {
+        if(aktualny_bieg>0 && sprzeglo.stanSprzegla) {
             aktualny_bieg--;
+        }else if(!sprzeglo.stanSprzegla)
+        {
+            throw new Exception("Sprzęgło nie naciśnięte");
+        }
+        else
+        {
+            throw new Exception("Nie ma niższego biegu");
         }
     }
 }
